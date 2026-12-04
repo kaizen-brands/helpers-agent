@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "helpers",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Search verified domestic helpers, estimate Philippine kasambahay salaries and DOLE legal minimums, and read vetted family hiring guides on Helpers (helpers.ph / myhelpers.co).",
+  "author": {
+    "name": "Helpers",
+    "url": "https://myhelpers.co"
+  },
+  "homepage": "https://myhelpers.co/developers/agents",
+  "repository": "https://github.com/kaizen-brands/helpers-agent",
+  "keywords": ["domestic-helpers", "nanny", "yaya", "caregiver", "kasambahay", "philippines", "mcp"]
+}

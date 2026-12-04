@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "helpers": {
+      "type": "http",
+      "url": "https://myhelpers.co/api/v1/public/mcp"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "helpers",
+  "version": "0.1.0",
+  "description": "Search verified domestic helpers, estimate kasambahay salaries, and read hiring guides on Helpers (helpers.ph / myhelpers.co).",
+  "mcpServers": {
+    "helpers": {
+      "httpUrl": "https://myhelpers.co/api/v1/public/mcp"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "helpers-agent",
+  "description": "Official Helpers / MyHelpers plugin marketplace for Claude Code.",
+  "owner": {
+    "name": "Helpers",
+    "url": "https://myhelpers.co"
+  },
+  "plugins": [
+    {
+      "name": "helpers",
+      "description": "Search verified domestic helpers, estimate kasambahay salaries, and read family hiring guides on Helpers (helpers.ph / myhelpers.co).",
+      "author": {
+        "name": "Helpers",
+        "url": "https://myhelpers.co"
+      },
+      "source": "./"
+    }
+  ]
+}

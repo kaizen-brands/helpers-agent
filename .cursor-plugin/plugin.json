@@ -1,0 +1,12 @@
+{
+  "name": "helpers",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Search verified domestic helpers, estimate kasambahay salaries, and read family hiring guides on Helpers (helpers.ph / myhelpers.co).",
+  "author": {
+    "name": "Helpers",
+    "url": "https://myhelpers.co"
+  },
+  "homepage": "https://myhelpers.co/developers/agents",
+  "repository": "https://github.com/kaizen-brands/helpers-agent"
+}
