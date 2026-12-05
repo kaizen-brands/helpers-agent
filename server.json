@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kaizen-brands/helpers",
   "title": "Helpers / MyHelpers",
   "description": "Search verified domestic helpers, estimate legal kasambahay salaries, and read hiring guides.",
@@ -11,16 +11,12 @@
   },
   "remotes": [
     {
-      "transport": {
-        "type": "streamable-http",
-        "url": "https://myhelpers.co/api/v1/public/mcp"
-      }
+      "type": "streamable-http",
+      "url": "https://myhelpers.co/api/v1/public/mcp"
     },
     {
-      "transport": {
-        "type": "streamable-http",
-        "url": "https://helpers.ph/api/v1/public/mcp"
-      }
+      "type": "streamable-http",
+      "url": "https://helpers.ph/api/v1/public/mcp"
     }
   ]
 }
