@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON_HEAVY || '["self-hosted","linux","x64","kb-disposable"]') }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Validate plugin manifests
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { readFileSync, statSync } = require('node:fs');
+
+          function readManifest(path) {
+            const manifest = JSON.parse(readFileSync(path, 'utf8'));
+            assert.ok(manifest && typeof manifest === 'object' && !Array.isArray(manifest), path);
+            return manifest;
+          }
+
+          const plugin = readManifest('plugin.json');
+          assert.equal(plugin.name, 'helpers');
+          assert.match(plugin.version, /^\d+\.\d+\.\d+(?:[-+][\w.+-]+)?$/);
+
+          const gemini = readManifest('gemini-extension.json');
+          for (const path of ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'gemini-extension.json']) {
+            const manifest = path === 'gemini-extension.json' ? gemini : readManifest(path);
+            assert.equal(manifest.name, plugin.name, path);
+            assert.equal(manifest.version, plugin.version, path);
+          }
+
+          const marketplace = readManifest('.claude-plugin/marketplace.json');
+          assert.ok(marketplace.plugins.some(entry => entry.name === plugin.name && entry.source === './'));
+          const server = readManifest('server.json');
+          assert.equal(server.version, plugin.version, 'server.json');
+
+          const publicEndpoint = 'https://myhelpers.co/api/v1/public/mcp';
+          assert.equal(gemini.mcpServers.helpers.httpUrl, publicEndpoint, 'gemini-extension.json');
+          for (const path of ['.mcp.json', 'mcp.json']) {
+            const helper = readManifest(path).mcpServers.helpers;
+            assert.equal(helper.type, 'http', path);
+            assert.equal(helper.url, publicEndpoint, path);
+          }
+          assert.ok(server.remotes.some(remote => remote.type === 'streamable-http' && remote.url === publicEndpoint));
+          assert.ok(Array.isArray(readManifest('glama.json').maintainers), 'glama.json');
+          assert.ok(statSync('skills/helpers/SKILL.md').size > 0, 'Helpers skill is empty');
+          console.log('Helpers plugin manifests and skill passed validation');
+          NODE
